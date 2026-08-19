@@ -1,0 +1,6 @@
+# Keep only compressed GIFs referenced by the HTML
+*.gif
+!*_small.gif
+
+# Keep PDFs out of the public repo
+*.pdf

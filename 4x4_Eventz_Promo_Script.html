@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>4x4 Eventz — Event Promo Script</title>
+<style>
+  :root{
+    --page-bg:#0B0E17;
+    --grid-line:#161B29;
+    --text:#F4F2FA;
+    --grey:#9A93B0;
+    --hairline:#2A2F42;
+    --accent:#8B5CF6;
+    --accent2:#22D3EE;
+    --card-bg:#141826;
+  }
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 92% 6%, rgba(139,92,246,0.16), transparent 40%),
+      radial-gradient(circle at 6% 96%, rgba(34,211,238,0.12), transparent 42%),
+      var(--page-bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    padding: 40px 20px 60px;
+  }
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 34px 34px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap{
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .brand{
+    text-align:center;
+    font-size: 13px;
+    color: var(--grey);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  h1{
+    text-align:center;
+    font-size: 30px;
+    color: var(--accent);
+    margin: 0 0 4px;
+    letter-spacing: 0.5px;
+  }
+  .subtitle{
+    text-align:center;
+    font-size: 15px;
+    color: var(--grey);
+    margin: 0 0 6px;
+  }
+  .meta{
+    text-align:center;
+    font-size: 12.5px;
+    font-weight:700;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    margin: 0 0 20px;
+    text-transform: uppercase;
+  }
+  .top-divider{
+    height:2px;
+    background: var(--accent);
+    margin: 0 0 26px;
+    box-shadow: 0 0 10px rgba(139,92,246,0.6);
+  }
+  .scene{
+    display:flex;
+    margin-bottom: 14px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--hairline);
+  }
+  .scene-num{
+    width: 42px;
+    min-width: 42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight: 700;
+    font-size: 17px;
+    color: #0B0E17;
+  }
+  .scene-body{
+    flex:1;
+    padding: 16px 18px;
+  }
+  .scene-title{
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .label{
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--grey);
+    margin: 8px 0 2px;
+  }
+  .label:first-of-type{ margin-top: 0; }
+  .value{
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 0;
+  }
+  .vo-line{
+    font-size: 14.5px;
+    font-style: italic;
+    font-weight: 700;
+    margin: 4px 0 2px;
+  }
+  .duration{
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--grey);
+    margin-top: 10px;
+  }
+  .notes{
+    margin-top: 30px;
+  }
+  .notes h2{
+    font-size: 15px;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+  }
+  .notes p{
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--grey);
+    margin: 0 0 8px;
+  }
+  .bottom-divider{
+    height:2px;
+    background: var(--accent);
+    margin: 26px 0 10px;
+    box-shadow: 0 0 10px rgba(139,92,246,0.6);
+  }
+  .footer{
+    text-align:center;
+    font-size: 12.5px;
+    color: var(--grey);
+  }
+  .shots-progress{
+    text-align:center;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin: 0 0 16px;
+  }
+  .media{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .media figure{
+    position: relative;
+    margin: 0;
+  }
+  .media img{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--hairline);
+    background: #0B0E17;
+  }
+  .gif-badge{
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    background: rgba(11,14,23,0.82);
+    color: var(--accent2);
+    border: 1px solid rgba(34,211,238,0.5);
+    border-radius: 3px;
+  }
+  .shot-toggle{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--hairline);
+    cursor: pointer;
+    user-select: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--grey);
+  }
+  .shot-toggle input{
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent2);
+    cursor: pointer;
+  }
+  .shot-toggle.checked{ color: var(--accent2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">MAGNUS FOREVER — Dublin &nbsp;&nbsp;@MAGNUS4EVER</div>
+  <h1>EVENT PROMO SCRIPT</h1>
+  <div class="subtitle">4x4 Eventz — &ldquo;Where Is 4x4?&rdquo;</div>
+  <div class="meta">Vertical &nbsp;•&nbsp; No Dialogue (VO Only) &nbsp;•&nbsp; 20–25 Sec</div>
+  <div class="shots-progress" id="shotsProgress">SHOTS DONE — 0/8</div>
+  <div class="top-divider"></div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#8B5CF6;">1</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#8B5CF6;">The Empty City</p>
+      <div class="media">
+        <img src="Scene%201/1.jpeg" alt="Scene 1 shot 1">
+        <img src="Scene%201/2.jpeg" alt="Scene 1 shot 2">
+        <img src="Scene%201/3.jpeg" alt="Scene 1 shot 3">
+      </div>
+      <p class="label" style="color:#8B5CF6;">ACTION</p>
+      <p class="value">A melancholic, slow shot of an empty city, with particles disintegrating away — similar to the &ldquo;blip&rdquo; effect from Marvel.</p>
+      <p class="label" style="color:#8B5CF6;">CAMERA</p>
+      <p class="value">Slow, static or gentle drift; wide enough to read the city as empty and still.</p>
+      <p class="label" style="color:#8B5CF6;">AUDIO</p>
+      <p class="value">Low, somber ambient tone; no music yet, or a single sustained minor note.</p>
+      <p class="duration">DURATION — ~3–4 sec</p>
+      <label class="shot-toggle" id="shot-toggle-1">
+        <input type="checkbox" id="shot-check-1"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#22D3EE;">2</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#22D3EE;">The Question</p>
+      <div class="media">
+        <img src="Scene%202/1.jpeg" alt="Scene 2 shot 1">
+        <img src="Scene%202/2.jpeg" alt="Scene 2 shot 2">
+      </div>
+      <p class="label" style="color:#22D3EE;">ACTION</p>
+      <p class="value">A billboard in Dublin city reads: &ldquo;Where is 4x4?&rdquo;</p>
+      <p class="label" style="color:#22D3EE;">CAMERA</p>
+      <p class="value">Static or slow push-in on the billboard — hold long enough to read clearly.</p>
+      <p class="label" style="color:#22D3EE;">AUDIO</p>
+      <p class="value">Ambient tone continues; a subtle rise begins under the shot.</p>
+      <p class="duration">DURATION — ~2 sec</p>
+      <label class="shot-toggle" id="shot-toggle-2">
+        <input type="checkbox" id="shot-check-2"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#F472B6;">3</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#F472B6;">Hero Entrance — The Turn</p>
+      <div class="media">
+        <figure><img src="Scene%203/1_small.gif" alt="Scene 3 shot 1"><span class="gif-badge">GIF</span></figure>
+        <img src="Scene%203/2.jpeg" alt="Scene 3 shot 2">
+      </div>
+      <p class="label" style="color:#F472B6;">ACTION</p>
+      <p class="value">The talent enters frame. Close-up on the character — melancholic and confused at first, expression slowly shifting to determined as he sets off to search for answers.</p>
+      <p class="label" style="color:#F472B6;">CAMERA</p>
+      <p class="value">Very low angle on entrance — hero shot; then a tight close-up, slow and deliberate, letting the emotional shift read clearly.</p>
+      <p class="label" style="color:#F472B6;">AUDIO</p>
+      <p class="value">Music begins to build, continuing under the shift in expression.</p>
+      <p class="duration">DURATION — ~4–5 sec</p>
+      <label class="shot-toggle" id="shot-toggle-3">
+        <input type="checkbox" id="shot-check-3"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#FBBF24;">4</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#FBBF24;">The Search</p>
+      <div class="media">
+        <figure><img src="Scene%204/1_small.gif" alt="Scene 4 shot 1"><span class="gif-badge">GIF</span></figure>
+        <figure><img src="Scene%204/2_small.gif" alt="Scene 4 shot 2"><span class="gif-badge">GIF</span></figure>
+        <figure><img src="Scene%204/3_small.gif" alt="Scene 4 shot 3"><span class="gif-badge">GIF</span></figure>
+        <figure><img src="Scene%204/4_small.gif" alt="Scene 4 shot 4"><span class="gif-badge">GIF</span></figure>
+        <img src="Scene%204/5.jpeg" alt="Scene 4 shot 5">
+        <img src="Scene%204/6.jpeg" alt="Scene 4 shot 6">
+      </div>
+      <p class="label" style="color:#FBBF24;">ACTION</p>
+      <p class="value">Quick montage of him moving through the city — street signs and logos used as information graphics, revealing the next event's time, date, and finally location.</p>
+      <p class="label" style="color:#FBBF24;">CAMERA</p>
+      <p class="value">Fast-paced moving shots (handheld/gimbal); quick inserts on signs/logos, each held just long enough to read.</p>
+      <p class="label" style="color:#FBBF24;">AUDIO</p>
+      <p class="value">Music tempo rises through the montage.</p>
+      <p class="duration">DURATION — ~4–5 sec</p>
+      <label class="shot-toggle" id="shot-toggle-4">
+        <input type="checkbox" id="shot-check-4"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#34D399;">5</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#34D399;">Arrival at the Venue</p>
+      <div class="media">
+        <img src="Scene%205/1.1.jpeg" alt="Scene 5 shot 1">
+        <figure><img src="Scene%205/1.2_small.gif" alt="Scene 5 shot 2"><span class="gif-badge">GIF</span></figure>
+        <img src="Scene%205/1.jpeg" alt="Scene 5 shot 3">
+        <figure><img src="Scene%205/2_small.gif" alt="Scene 5 shot 4"><span class="gif-badge">GIF</span></figure>
+      </div>
+      <p class="label" style="color:#34D399;">ACTION</p>
+      <p class="value">All roads lead to the Soho venue — the talent finally stops. A quick shot shows the outside of the building, clean. As this happens, the talent receives a phone call. With him in the foreground and emphasis on the venue space, small drops of confetti begin falling from the sky, closer to him.</p>
+      <p class="label" style="color:#34D399;">CAMERA</p>
+      <p class="value">Talent held in foreground with the venue in focus behind/around him; confetti drifting into frame.</p>
+      <p class="label" style="color:#34D399;">AUDIO</p>
+      <p class="value">Music holds, anticipation building; phone ringing audible.</p>
+      <p class="duration">DURATION — ~3–4 sec</p>
+      <label class="shot-toggle" id="shot-toggle-5">
+        <input type="checkbox" id="shot-check-5"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#60A5FA;">6</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#60A5FA;">The Answer</p>
+      <div class="media">
+        <img src="Scene%206/3.jpeg" alt="Scene 6 shot 1">
+      </div>
+      <p class="label" style="color:#60A5FA;">ACTION</p>
+      <p class="value">He looks up as a single piece of confetti falls into the palm of his hand.</p>
+      <p class="label" style="color:#60A5FA;">CAMERA</p>
+      <p class="value">Close-up on his upturned face, then his hand catching the confetti.</p>
+      <p class="label" style="color:#60A5FA;">AUDIO</p>
+      <p class="value">Off-screen phone call VO — the only spoken line in the video:</p>
+      <p class="vo-line" style="color:#60A5FA;">&ldquo;4x4 turns one&rdquo;</p>
+      <p class="duration">DURATION — ~2 sec</p>
+      <label class="shot-toggle" id="shot-toggle-6">
+        <input type="checkbox" id="shot-check-6"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#FB7185;">7</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#FB7185;">The Smile</p>
+      <div class="media">
+        <img src="Scene%207/1.jpeg" alt="Scene 7 shot 1">
+      </div>
+      <p class="label" style="color:#FB7185;">ACTION</p>
+      <p class="value">He smiles.</p>
+      <p class="label" style="color:#FB7185;">CAMERA</p>
+      <p class="value">Close-up, holding on the reaction.</p>
+      <p class="label" style="color:#FB7185;">AUDIO</p>
+      <p class="value">Music lifts warmly.</p>
+      <p class="duration">DURATION — ~1–2 sec</p>
+      <label class="shot-toggle" id="shot-toggle-7">
+        <input type="checkbox" id="shot-check-7"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-num" style="background:#A78BFA;">8</div>
+    <div class="scene-body">
+      <p class="scene-title" style="color:#A78BFA;">The Ticket — Closing Beat</p>
+      <div class="media">
+        <img src="Scene%208/1.jpeg" alt="Scene 8 shot 1">
+        <img src="Scene%208/2.jpeg" alt="Scene 8 shot 2">
+        <img src="Scene%208/3.jpeg" alt="Scene 8 shot 3">
+      </div>
+      <p class="label" style="color:#A78BFA;">ACTION</p>
+      <p class="value">Close-up on the single confetti-sized ticket in his hand, showing the date and details of the event.</p>
+      <p class="label" style="color:#A78BFA;">CAMERA</p>
+      <p class="value">Macro/close-up, sharp focus on the event details before cutting to black / end card.</p>
+      <p class="label" style="color:#A78BFA;">AUDIO</p>
+      <p class="value">Music resolves to its peak, then cuts.</p>
+      <p class="duration">DURATION — ~2 sec</p>
+      <label class="shot-toggle" id="shot-toggle-8">
+        <input type="checkbox" id="shot-check-8"> <span>SHOT COMPLETE</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>NOTES</h2>
+    <p><strong style="color:#F4F2FA;">Total runtime target: 20–25 sec</strong>, built for social — vertical, fast-paced, action and music carrying the story rather than dialogue.</p>
+    <p>The opening &ldquo;blip&rdquo; effect and closing confetti/ticket beat bookend the emotional arc — loss and absence giving way to relief and celebration.</p>
+    <p>The phone call VO is the only spoken moment — deliver it warm and celebratory, landing right as he catches the confetti.</p>
+    <p>Music should build steadily from a somber opening tone through the search montage, lifting fully on the confetti reveal and the smile.</p>
+  </div>
+
+  <div class="bottom-divider"></div>
+  <div class="footer">Magnus Forever — Dublin &nbsp;|&nbsp; @MAGNUS4EVER</div>
+
+</div>
+<script>
+  const STORE_KEY = "4x4-shot-complete";
+  const progress = document.getElementById("shotsProgress");
+  const toggles = document.querySelectorAll(".shot-toggle");
+
+  function countDone(){
+    return document.querySelectorAll('.shot-toggle input:checked').length;
+  }
+  function refresh(){
+    progress.textContent = "SHOTS DONE — " + countDone() + "/8";
+    toggles.forEach(function(t){
+      t.classList.toggle("checked", t.querySelector("input").checked);
+    });
+  }
+  toggles.forEach(function(t){
+    const input = t.querySelector("input");
+    input.checked = localStorage.getItem(STORE_KEY + "-" + input.id) === "1";
+    input.addEventListener("change", function(){
+      localStorage.setItem(STORE_KEY + "-" + input.id, input.checked ? "1" : "0");
+      refresh();
+    });
+  });
+  refresh();
+</script>
+</body>
+</html>
